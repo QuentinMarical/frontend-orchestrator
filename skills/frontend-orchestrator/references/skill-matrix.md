@@ -56,6 +56,7 @@ Plugin Vercel installé depuis Claude Desktop le 2026-12-17 (43 skills, 3 agents
 |---|---|
 | Figma, Penpot, Paper, Brilliant | Figma : OAuth requis ; autres absents |
 | Playwright, chrome-devtools-mcp, Context7, 21st, AccessLint | absents de `~/.claude.json` |
+| MCP shadcn/ui (officiel, `shadcn@latest mcp`) | optionnel, non installé ; commande `claude mcp add shadcn -- npx -y shadcn@latest mcp` d'après la doc officielle, variante npx non retestée ; pour projets shadcn (lit `components.json`), aucun jeton pour le registre standard ; entrée décochée `mcp-shadcn` dans `installer/dependencies.json` |
 | rea, data-anonymizer, jadx-rpc, pyghidra-mcp | configurés, sans rapport avec le frontend |
 
 ## Réparation

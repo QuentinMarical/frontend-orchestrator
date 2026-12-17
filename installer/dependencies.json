@@ -170,6 +170,13 @@
       "defaultSelected": false, "notes": "Documentation à jour des bibliothèques."
     },
     {
+      "id": "mcp-shadcn", "name": "MCP shadcn/ui (officiel)", "group": "mcp", "required": false,
+      "installMethod": "mcp-stdio", "mcpName": "shadcn", "command": "npx", "args": ["-y", "shadcn@latest", "mcp"], "scope": "user",
+      "prereqs": ["claude>=2.1.0", "node>=18.19"], "shadowCheckPaths": [],
+      "verified": false, "verificationNote": "Serveur MCP de la CLI shadcn, d'après https://ui.shadcn.com/docs/mcp (lue le 2026-12-18). La page affiche `pnpm dlx shadcn@latest mcp init --client claude` ; la variante npx utilisée ici (`npx shadcn@latest mcp`, configuration manuelle documentée) n'a pas été retestée.",
+      "defaultSelected": false, "notes": "Parcourir, rechercher et installer les composants du registre shadcn/ui. Aucun jeton pour le registre standard ; un jeton n'est requis que pour des registres privés. Lit le components.json du projet : utile pour les projets shadcn, inutile sinon. Alternative tierce non retenue : Jpisnice/shadcn-ui-mcp-server (MIT, jeton GitHub facultatif)."
+    },
+    {
       "id": "mcp-21st", "name": "MCP 21st", "group": "mcp", "required": false,
       "installMethod": "npm-cli", "mcpName": "21st", "scope": "user",
       "prereqs": ["claude>=2.1.0", "node>=18.19"], "shadowCheckPaths": [],
