@@ -1,0 +1,62 @@
+# Matrice des skills et MCP
+
+Inventaire relevé le 2026-12-17 sur ce poste (Claude Desktop, build Microsoft Store ; `claude` CLI absent du PATH).
+**Statut** : `actif` = dossier présent dans `~/.claude/skills/` (la visibilité en session dépend de l'hôte, non garantie) · `absent` = introuvable sur disque · `plugin absent` = livré par un plugin dont le magasin local est vide · `non vérifié` = nom d'invocation fourni par l'utilisateur, pas confirmé localement.
+Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune ligne n'a été supprimée du routage : un statut `absent` déclenche le repli.
+
+## Direction créative (bucket 1 seul)
+
+| Skill | Invocation | Rôle | Statut | Installation |
+|---|---|---|---|---|
+| frontend-design | `frontend-design:frontend-design` | direction autonome | plugin absent | id `frontend-design` |
+| bencium-controlled-ux-designer | `bencium-controlled-ux-designer` | pose les questions, a11y forte | actif | id `bencium` |
+| bencium-impact-designer | `bencium-impact-designer` | esthétique marquée | actif | id `bencium` |
+| bencium-innovative-ux-designer | `bencium-innovative-ux-designer` | langage visuel original (coûteux) | actif | id `bencium` |
+| impeccable | `/impeccable <cmd>` (`shape`, `init`, `document`, `critique`, `audit`, `typeset`, `colorize`, `layout`, `distill`, `quieter`, `bolder`, `polish`, `harden`, `clarify`, `adapt`) ; `craft` déprécié | direction, critique, passes | absent (non vérifié) | id `impeccable` |
+| taste-skill | `taste-skill` | direction landing | absent (non vérifié) | id `taste-skill` |
+| unslop | `/unslop:unslop` ou `/unslop` | diagnostic + passes `rescue` | absent (non vérifié) | id `unslop` |
+
+## Données, audit, typographie
+
+| Skill | Invocation | Rôle | Statut |
+|---|---|---|---|
+| ui-ux-pro-max | `ui-ux-pro-max` | données palette/typo/a11y, jamais autorité de layout | actif |
+| design-audit | `design-audit` | audit visuel phasé | actif |
+| design-qe | `design-qe` | QE tokens / `DESIGN.md` + axe-core | absent (id `bencium`) |
+| ui-typography | `ui-typography` | règles typo | actif |
+| typography (bencium) | `typography` | règles typo | absent (id `bencium`) |
+| design-system | `design-system` | tokens, specs | actif |
+| ui-styling | `ui-styling` | shadcn/ui + Tailwind | actif |
+| vanity-engineering-review | `vanity-engineering-review` | repli `code` | actif |
+
+## Accessibilité
+
+| Skill | Invocation | Statut |
+|---|---|---|
+| accessibility-scan / -inspect / -audit / -fix / -diff | même nom | actif (MCP AccessLint + Chrome requis pour le direct) |
+| design:accessibility-review | `design:accessibility-review` | plugin absent (repli statique) |
+
+## Motion, copy, code
+
+| Skill | Invocation | Statut |
+|---|---|---|
+| emil (`find-opportunities`, `animate`, `choreograph`, `review-animations`, `remove-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `break-ui`) | `/emil:<cmd>` ou `/<cmd>` | absent (non vérifié) |
+| humanizer-fr | `humanizer-fr` | absent (non vérifié) |
+| humanizer | `humanizer` (blader/humanizer) | absent (non vérifié) |
+| desloppify | `desloppify` (pip) | absent |
+
+## Stack et ship (plugin Vercel)
+
+`vercel:nextjs`, `vercel:shadcn`, `vercel:verification`, `vercel:deploy`, `vercel:vercel-cli` : **plugin absent** (aucune entrée dans `~/.claude/plugins`). Les skills `vercel:*` de la session courante peuvent exister sous un autre préfixe : vérifier la liste de la session avant de sauter.
+
+## MCP
+
+| MCP | Statut |
+|---|---|
+| Figma, Penpot, Paper, Brilliant | Figma : OAuth requis ; autres absents |
+| Playwright, chrome-devtools-mcp, Context7, 21st, AccessLint | absents de `~/.claude.json` |
+| rea, data-anonymizer, jadx-rpc, pyghidra-mcp | configurés, sans rapport avec le frontend |
+
+## Réparation
+
+`installer/manage-skills.ps1 -Action Install -Ids <id>` (voir `installer/README-installer.md`). Redémarrer Claude Desktop ou `/reload-plugins` après installation.

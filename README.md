@@ -8,13 +8,19 @@ Il ne copie le contenu d'aucun skill. Il lit la demande, retient un mode (`build
 
 | Mode | Quand | Chaîne |
 |---|---|---|
-| `build` | Créer une page, un composant, une app | direction créative → `ui-ux-pro-max` → stack → `ui-typography` → contrôle a11y |
-| `audit` | Évaluer une UI existante | `design-audit` → `ui-ux-pro-max` → `accessibility-scan` / `accessibility-audit` |
+| `build:app` / `build:landing` | Créer une app ou une vitrine | ancrage → 1 direction → stack → 0-2 spécialistes → contrôle |
+| `rescue` | Rattraper un écran générique | diagnostic → arrêt humain → passes ciblées → contrôle |
+| `audit` | Évaluer sans modifier | 1 audit visuel → `ui-ux-pro-max` (données) → a11y/QA |
 | `fix` | Corriger l'accessibilité | `accessibility-scan` → `accessibility-fix` → `accessibility-diff` |
-| `ship` | Mettre en ligne | `vercel:verification` → `vercel:deploy` |
-| `full` | De zéro à la prod | `build` → `fix` → `ship` |
+| `motion` / `copy` / `code` | Animations, texte FR/EN, code généré | skills dédiées (`emil`, `humanizer*`, `desloppify`) |
+| `ship` | Mettre en ligne | pré-vol → `vercel:verification` → confirmation → `vercel:deploy` |
+| `full` | De zéro à la prod | `build` → `fix` → `ship` (2-3 itérations max) |
 
-Règles clés : une seule direction créative par tâche, la typographie passe en dernier, l'accessibilité valide après le code, aucune action sortante sans accord. Tout est dans [`SKILL.md`](skills/frontend-orchestrator/SKILL.md). Les skills absents sont simplement sautés.
+Règles clés : budget 1 direction + 0-2 spécialistes + 1 contrôle, une seule skill par catégorie, typographie en dernier, accessibilité après le code, arrêts humains avant les actions lourdes ou sortantes. Le routeur est dans [`SKILL.md`](skills/frontend-orchestrator/SKILL.md) ; l'inventaire, les conflits et la grille de repli sont dans [`references/`](skills/frontend-orchestrator/references), lus à la demande. Les skills absents sont sautés avec un repli.
+
+## Installateur Windows
+
+[`installer/`](installer) contient un gestionnaire PowerShell (CLI et GUI) pour diagnostiquer, installer, mettre à jour, réparer et désinstaller les dépendances. Les commandes non confirmées y sont signalées et refusées sans `-AllowUnverified`. Voir [`README-installer.md`](installer/README-installer.md).
 
 ## Installation
 

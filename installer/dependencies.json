@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-12-17",
+  "comment": "verified = commande confirmée par une recherche ou une preuve locale le 2026-12-17 (voir verificationNote). verified=false : fournie par l'utilisateur, non confirmée ; l'installation exige -AllowUnverified (CLI) ou une confirmation (GUI). commands remplace le constructeur automatique. Placeholders : {scopeFlag} (-g en scope user pour npx skills), {scope} (user|project).",
+  "systemTools": {
+    "node":    { "wingetId": "OpenJS.NodeJS.LTS", "check": "node --version" },
+    "git":     { "wingetId": "Git.Git",           "check": "git --version" },
+    "python":  { "wingetId": "Python.Python.3.12","check": "python --version" },
+    "ffmpeg":  { "wingetId": "Gyan.FFmpeg",       "check": "ffmpeg -version" },
+    "claude":  { "wingetId": null, "check": "claude --version", "note": "Claude Code CLI : installation manuelle (doc officielle). Avec Claude Desktop seul, les plugins se gèrent depuis l'interface." },
+    "chrome":  { "wingetId": "Google.Chrome",     "check": "registry" }
+  },
+  "dependencies": [
+    {
+      "id": "frontend-design", "name": "frontend-design (Anthropic)", "group": "core-orchestrator", "required": true,
+      "installMethod": "plugin", "marketplace": "claude-plugins-official", "repo": "anthropics/claude-plugins-official",
+      "pluginName": "frontend-design", "skillName": "frontend-design", "scope": "user",
+      "prereqs": ["claude>=2.1.0"], "shadowCheckPaths": ["~/.claude/skills/frontend-design"],
+      "verified": true, "verificationNote": "Dossier plugins/frontend-design observé localement dans le marketplace officiel (2026-11-16). Marketplace officiel disponible par défaut.",
+      "defaultSelected": true,
+      "fallback": { "commands": [ { "exe": "npx", "args": ["-y", "skills", "add", "https://github.com/anthropics/skills", "--skill", "frontend-design", "{scopeFlag}", "-a", "claude-code", "--copy", "-y"] } ] },
+      "notes": "Repli : npx skills add anthropics/skills --skill frontend-design."
+    },
+    {
+      "id": "ui-ux-pro-max", "name": "ui-ux-pro-max", "group": "core-orchestrator", "required": true,
+      "installMethod": "plugin", "marketplace": "ui-ux-pro-max-skill", "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "pluginName": "ui-ux-pro-max", "skillName": "ui-ux-pro-max", "scope": "user",
+      "prereqs": ["claude>=2.1.0", "python3"], "shadowCheckPaths": [],
+      "detectSkills": ["ui-ux-pro-max"],
+      "verified": true, "verificationNote": "Recherche 2026-12-17 : plugin ui-ux-pro-max@ui-ux-pro-max-skill et CLI uipro-cli (uipro init --ai claude). Dossier skill présent localement.",
+      "defaultSelected": true,
+      "fallback": { "commands": [ { "exe": "npm", "args": ["install", "-g", "uipro-cli"] }, { "exe": "uipro", "args": ["init", "--ai", "claude"] } ] },
+      "updateCommands": [ { "exe": "uipro", "args": ["update", "--global"], "optional": true } ],
+      "notes": "Si erreur de symlink avec le plugin, le repli uipro init copie les fichiers. Python 3 requis pour le moteur de recherche."
+    },
+    {
+      "id": "bencium", "name": "bencium-marketplace (7 skills)", "group": "core-orchestrator", "required": true,
+      "installMethod": "npx-skills", "repo": "bencium/bencium-marketplace",
+      "skillNames": ["bencium-controlled-ux-designer", "bencium-impact-designer", "bencium-innovative-ux-designer", "design-audit", "design-qe", "typography", "vanity-engineering-review"],
+      "scope": "user", "prereqs": ["node>=18.19"], "shadowCheckPaths": [],
+      "detectSkills": ["bencium-controlled-ux-designer", "bencium-impact-designer", "bencium-innovative-ux-designer", "design-audit", "design-qe", "typography", "vanity-engineering-review"],
+      "verified": true, "verificationNote": "npx skills add bencium/bencium-marketplace --skill <nom> --agent claude-code confirmé par recherche. design-qe et typography : noms fournis par l'utilisateur, non confirmés (le script signale les échecs individuels).",
+      "defaultSelected": true,
+      "notes": "Dépôt aussi cité sous bencium/bencium-claude-code-design-skill : vérifier le README en cas d'échec."
+    },
+    {
+      "id": "accesslint", "name": "AccessLint", "group": "core-orchestrator", "required": true,
+      "installMethod": "plugin", "marketplace": "accesslint", "repo": "AccessLint/skills",
+      "pluginName": "accesslint", "skillName": "accessibility-scan", "scope": "user",
+      "prereqs": ["claude>=2.1.0", "node>=18.19", "chrome"], "shadowCheckPaths": [],
+      "detectSkills": ["accessibility-scan", "accessibility-audit", "accessibility-fix"],
+      "verified": true, "verificationNote": "README : claude plugin marketplace add accesslint/skills puis claude plugin install accesslint@accesslint. Autres sources : accesslint@accesslint-skills ; dépôt aussi cité AccessLint/claude-marketplace.",
+      "defaultSelected": true,
+      "fallback": { "commands": [ { "exe": "npx", "args": ["-y", "skills", "add", "https://github.com/AccessLint/claude-marketplace", "--skill", "accessibility-scan", "{scopeFlag}", "-a", "claude-code", "--copy", "-y"] } ] },
+      "notes": "Pour le contrôle en direct, ajouter Chrome et le MCP chrome-devtools."
+    },
+    {
+      "id": "vercel-plugin", "name": "Vercel plugin", "group": "core-orchestrator", "required": true,
+      "installMethod": "plugin", "marketplace": "claude-plugins-official", "repo": "anthropics/claude-plugins-official",
+      "pluginName": "vercel", "skillName": "vercel", "scope": "user",
+      "prereqs": ["claude>=2.1.0", "node>=18.19"], "shadowCheckPaths": [],
+      "verified": true, "verificationNote": "Changelog Vercel : npx plugins add vercel/vercel-plugin ou /plugin install vercel (marketplace officiel).",
+      "defaultSelected": true,
+      "fallback": { "commands": [ { "exe": "npx", "args": ["-y", "plugins", "add", "vercel/vercel-plugin"] } ] },
+      "notes": "Les outils MCP Vercel demandent une autorisation OAuth (/mcp)."
+    },
+    {
+      "id": "vercel-shadcn", "name": "shadcn (via vercel-plugin)", "group": "core-orchestrator", "required": false,
+      "installMethod": "npx-skills", "repo": "https://github.com/vercel/vercel-plugin", "skillNames": ["shadcn"],
+      "scope": "user", "prereqs": ["node>=18.19"], "shadowCheckPaths": [], "detectSkills": ["shadcn"],
+      "verified": false, "verificationNote": "Format confirmé par analogie (listing tiers pour --skill nextjs). Cible exacte à confirmer dans la doc Vercel.",
+      "defaultSelected": false, "notes": "Inutile si le plugin vercel est déjà actif."
+    },
+    {
+      "id": "vercel-nextjs", "name": "Next.js (via vercel-plugin)", "group": "core-orchestrator", "required": false,
+      "installMethod": "npx-skills", "repo": "https://github.com/vercel/vercel-plugin", "skillNames": ["nextjs"],
+      "scope": "user", "prereqs": ["node>=18.19"], "shadowCheckPaths": [], "detectSkills": ["nextjs"],
+      "verified": false, "verificationNote": "Seule source : listing tiers. Dépôt cité sous vercel/vercel-plugin et vercel-labs/vercel-plugin. Non figé.",
+      "defaultSelected": false, "notes": "À confirmer dans la doc Vercel avant usage."
+    },
+
+    {
+      "id": "impeccable", "name": "impeccable", "group": "anti-slop", "required": false,
+      "installMethod": "npm-cli", "repo": "impeccable", "skillName": "impeccable", "scope": "user",
+      "prereqs": ["node>=22.20"], "shadowCheckPaths": ["~/.claude/skills/impeccable"], "detectSkills": ["impeccable"],
+      "commands": [ { "exe": "npx", "args": ["impeccable", "install", "-y", "--providers=claude", "--scope=global"] } ],
+      "updateCommands": [ { "exe": "npx", "args": ["impeccable", "update"] } ],
+      "verified": false, "verificationNote": "Introuvable par recherche le 2026-12-17. Commande fournie par l'utilisateur.",
+      "defaultSelected": false, "notes": "Lire le README du paquet avant la première installation."
+    },
+    {
+      "id": "unslop", "name": "unslop", "group": "anti-slop", "required": false,
+      "installMethod": "plugin", "marketplace": "unslop", "repo": "heydamir/unslop", "pluginName": "unslop", "skillName": "unslop", "scope": "user",
+      "prereqs": ["claude>=2.1.0"], "shadowCheckPaths": ["~/.claude/skills/unslop"], "detectSkills": ["unslop"],
+      "verified": false, "verificationNote": "Dépôt heydamir/unslop introuvable par recherche. Un projet voisin existe (marcosnovo/unslop-design) : ne pas confondre. La syntaxe 'plugin install unslop --marketplace' fournie n'existe pas ; le script ajoute le marketplace puis installe unslop@<marketplace>.",
+      "defaultSelected": false, "notes": "Une copie dans ~/.claude/skills/unslop masquerait la version plugin (détectée par shadowCheckPaths)."
+    },
+    {
+      "id": "emilkowalski", "name": "emilkowalski/skills (motion)", "group": "anti-slop", "required": false,
+      "installMethod": "npx-skills", "repo": "emilkowalski/skills", "skillNames": [], "scope": "user",
+      "prereqs": ["node>=18.19"], "shadowCheckPaths": [], "detectSkills": ["animate", "review-animations"],
+      "verified": true, "verificationNote": "npx -y skills add emilkowalski/skills --agent claude-code confirmé (agrégateurs). Le plugin emil@emilkowalski n'a pas été retrouvé : route par skills CLI.",
+      "defaultSelected": false, "notes": "Sans skillNames, toutes les skills du dépôt sont installées."
+    },
+    {
+      "id": "taste-skill", "name": "taste-skill", "group": "anti-slop", "required": false,
+      "installMethod": "plugin", "marketplace": "taste-skill", "repo": "Leonxlnx/taste-skill", "pluginName": "taste-skill", "skillName": "taste-skill", "scope": "user",
+      "prereqs": ["claude>=2.1.0", "node>=22", "chrome"], "shadowCheckPaths": ["~/.claude/skills/taste-skill"], "detectSkills": ["taste-skill"],
+      "verified": true, "verificationNote": "/plugin marketplace add Leonxlnx/taste-skill puis taste-skill@taste-skill (plusieurs sources + dépôt GitHub).",
+      "defaultSelected": false,
+      "fallback": { "commands": [ { "exe": "npx", "args": ["-y", "skills", "add", "https://github.com/Leonxlnx/taste-skill", "{scopeFlag}", "-a", "claude-code", "--copy", "-y"] } ] },
+      "notes": "ffmpeg optionnel."
+    },
+
+    {
+      "id": "humanizer-fr", "name": "humanizer-fr", "group": "code-copy", "required": false,
+      "installMethod": "plugin", "marketplace": "humanizer-fr", "repo": "ferr079/humanizer-fr", "pluginName": "humanizer-fr", "skillName": "humanizer-fr", "scope": "user",
+      "prereqs": ["claude>=2.1.0"], "shadowCheckPaths": ["~/.claude/skills/humanizer-fr"], "detectSkills": ["humanizer-fr"],
+      "verified": false, "verificationNote": "ferr079/humanizer-fr introuvable par recherche. Alternative existante (non installée) : samber/cc-skills, skill humaniseur-fr.",
+      "defaultSelected": false, "notes": "Si le dépôt n'existe pas, remplacer repo/pluginName dans ce manifeste."
+    },
+    {
+      "id": "humanizer", "name": "humanizer (blader)", "group": "code-copy", "required": false,
+      "installMethod": "plugin", "marketplace": "humanizer", "repo": "blader/humanizer", "pluginName": "humanizer", "skillName": "humanizer", "scope": "user",
+      "prereqs": ["claude>=2.1.142"], "shadowCheckPaths": ["~/.claude/skills/humanizer"], "detectSkills": ["humanizer"],
+      "verified": true, "verificationNote": "Recherche : /plugin marketplace add blader/humanizer puis humanizer@humanizer (Claude Code >= 2.1.142) ; sinon npx skills add blader/humanizer --global.",
+      "defaultSelected": false,
+      "fallback": { "commands": [ { "exe": "npx", "args": ["-y", "skills", "add", "blader/humanizer", "{scopeFlag}", "-a", "claude-code", "--copy", "-y"] } ] },
+      "notes": "Le dépôt contient un dossier scripts : le lire avant installation."
+    },
+    {
+      "id": "desloppify", "name": "desloppify", "group": "code-copy", "required": false,
+      "installMethod": "pip", "repo": "desloppify", "skillName": "desloppify", "scope": "user",
+      "prereqs": ["python>=3.11"], "shadowCheckPaths": [], "detectSkills": ["desloppify"],
+      "commands": [
+        { "exe": "python", "args": ["-m", "pip", "install", "--upgrade", "desloppify[full]"] },
+        { "exe": "desloppify", "args": ["update-skill", "claude"], "optional": true }
+      ],
+      "updateCommands": [ { "exe": "python", "args": ["-m", "pip", "install", "--upgrade", "desloppify[full]"] } ],
+      "uninstallCommands": [ { "exe": "python", "args": ["-m", "pip", "uninstall", "-y", "desloppify"] } ],
+      "verified": true, "verificationNote": "README peteromallet/desloppify : pip install --upgrade \"desloppify[full]\" (Python 3.11+) puis desloppify update-skill claude. La forme git+https fournie n'a pas été retrouvée ; la voie PyPI du README est utilisée.",
+      "defaultSelected": false, "notes": "Boucle : scan, fix, score."
+    },
+
+    {
+      "id": "mcp-figma", "name": "MCP Figma", "group": "mcp", "required": false,
+      "installMethod": "mcp-http", "mcpName": "figma", "url": "https://mcp.figma.com/mcp", "scope": "user",
+      "prereqs": ["claude>=2.1.0"], "shadowCheckPaths": [],
+      "verified": false, "verificationNote": "URL fournie par l'utilisateur, non retestée. Alternative : plugin figma@claude-plugins-official. OAuth requis.",
+      "defaultSelected": false, "notes": "Décoché par défaut : chaque MCP consomme du contexte."
+    },
+    {
+      "id": "mcp-playwright", "name": "MCP Playwright", "group": "mcp", "required": false,
+      "installMethod": "mcp-stdio", "mcpName": "playwright", "command": "npx", "args": ["-y", "@playwright/mcp@latest"], "scope": "user",
+      "prereqs": ["claude>=2.1.0", "node>=18.19"], "shadowCheckPaths": [],
+      "verified": false, "verificationNote": "Commande fournie par l'utilisateur, non retestée le 2026-12-17.",
+      "defaultSelected": false, "notes": "Sous Windows natif, le script enveloppe npx dans cmd /c."
+    },
+    {
+      "id": "mcp-chrome-devtools", "name": "MCP chrome-devtools", "group": "mcp", "required": false,
+      "installMethod": "mcp-stdio", "mcpName": "chrome-devtools", "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest"], "scope": "user",
+      "prereqs": ["claude>=2.1.0", "node>=22.20", "chrome"], "shadowCheckPaths": [],
+      "verified": false, "verificationNote": "Commande fournie par l'utilisateur, non retestée.",
+      "defaultSelected": false, "notes": "Requis par accessibility-inspect pour le contrôle en direct."
+    },
+    {
+      "id": "mcp-context7", "name": "MCP Context7", "group": "mcp", "required": false,
+      "installMethod": "mcp-http", "mcpName": "context7", "url": "https://mcp.context7.com/mcp", "scope": "user",
+      "prereqs": ["claude>=2.1.0"], "shadowCheckPaths": [],
+      "verified": false, "verificationNote": "URL fournie par l'utilisateur, non retestée.",
+      "defaultSelected": false, "notes": "Documentation à jour des bibliothèques."
+    },
+    {
+      "id": "mcp-21st", "name": "MCP 21st", "group": "mcp", "required": false,
+      "installMethod": "npm-cli", "mcpName": "21st", "scope": "user",
+      "prereqs": ["claude>=2.1.0", "node>=18.19"], "shadowCheckPaths": [],
+      "commands": [ { "exe": "npx", "args": ["-y", "@21st-dev/cli@latest", "init", "--client", "claude"] } ],
+      "verified": false, "verificationNote": "Commande fournie par l'utilisateur, non retestée.",
+      "defaultSelected": false, "notes": "Assistant interactif possible : lancer hors -Yes."
+    }
+  ]
+}

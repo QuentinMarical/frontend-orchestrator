@@ -1,0 +1,24 @@
+# Règles de conflit
+
+Un seul skill par bucket et par tâche. Ordre fixe : **ancrage → direction → stack → typographie/motion/copy → contrôle**.
+
+## Buckets d'exclusion mutuelle
+
+| Bucket | Un seul parmi |
+|---|---|
+| Direction créative | `frontend-design` · `bencium-controlled-ux-designer` · `bencium-impact-designer` · `bencium-innovative-ux-designer` · `impeccable` (`shape`/build) · `taste-skill` · `unslop` (mode `rescue` uniquement) |
+| Typographie | `ui-typography` / `typography` · `/impeccable typeset` · passe typo d'`unslop` |
+| Audit visuel (lecture seule) | `design-audit` · `/impeccable critique` (+ `audit` technique) · diagnostic initial `unslop` |
+| Contrôle navigateur / a11y (complémentaires, **2 maximum**) | AccessLint MCP + Chrome · `design-qe` · Playwright MCP / `chrome-devtools-mcp` · repli `design:accessibility-review` |
+
+## Règles
+
+- `bencium-controlled` (pose des questions) ne se combine jamais avec une direction autonome.
+- `ui-ux-pro-max` fournit des **données et de l'a11y** ; jamais autorité de direction, et jamais de layout en `build:landing`.
+- La typographie passe **après** le code généré ; les contrôles a11y passent **après** la typographie.
+- `craft` (impeccable) est déprécié : router vers `shape` puis build.
+- `unslop` en `rescue` : diagnostic, arrêt humain, puis passes ; ne pas enchaîner un second skill de direction.
+- `copy` : ne jamais ajouter de contenu factuel absent de la source.
+- Skill absent ou MCP indisponible : sauter, signaler en une ligne, prendre le repli (ou `anti-slop-checklist.md`), continuer. Ne jamais simuler un succès.
+- Actions sortantes (déploiement prod, push, Pages) : confirmation humaine avant.
+- Boucles de qualité : 2 à 3 itérations maximum par barrière.
