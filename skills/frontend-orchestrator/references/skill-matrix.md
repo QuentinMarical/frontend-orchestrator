@@ -14,7 +14,7 @@ Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune lig
 | bencium-innovative-ux-designer | `bencium-innovative-ux-designer` | langage visuel original (coûteux) | actif | id `bencium` |
 | impeccable | `/impeccable <cmd>` (`shape`, `init`, `document`, `critique`, `audit`, `typeset`, `colorize`, `layout`, `distill`, `quieter`, `bolder`, `polish`, `harden`, `clarify`, `adapt`) ; `craft` déprécié | direction, critique, passes | actif (installé le 2026-12-17, v4.13.16, hooks + 5 agents ajoutés) | id `impeccable` |
 | taste-skill | `design-taste-frontend` | direction landing | actif (installé le 2026-12-17) | id `taste-skill` |
-| unslop | `/unslop:unslop` ou `/unslop` | diagnostic + passes `rescue` | absent (non vérifié) | id `unslop` |
+| unslop | `/unslop` (copie locale dans `~/.claude/skills/unslop`, pas de préfixe `unslop:`) | diagnostic + 9 passes `rescue`, s'arrête après audit et direction | actif (dépôt `heydamir/unslop`, CC BY 4.0, vérifié ; installé par copie faute de CLI `claude`, donc pas de mise à jour automatique) | id `unslop` ; si le plugin est installé plus tard, supprimer la copie locale qui le masque |
 
 ## Données, audit, typographie
 

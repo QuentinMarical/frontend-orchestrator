@@ -18,6 +18,7 @@ Un seul skill par bucket et par tâche. Ordre fixe : **ancrage → direction →
 - La typographie passe **après** le code généré ; les contrôles a11y passent **après** la typographie.
 - `craft` (impeccable) est déprécié : router vers `shape` puis build.
 - `unslop` en `rescue` : diagnostic, arrêt humain, puis passes ; ne pas enchaîner un second skill de direction.
+- Détecteur `impeccable detect` après un `rescue` d'`unslop` : outil de contrôle seulement. Ses alertes sur la palette crème et sur certaines polices peuvent contredire les jetons d'`unslop` ; les ranger en désaccord entre moteurs, les signaler, ne pas boucler pour les faire disparaître.
 - `copy` : ne jamais ajouter de contenu factuel absent de la source.
 - Skill absent ou MCP indisponible : sauter, signaler en une ligne, prendre le repli (ou `anti-slop-checklist.md`), continuer. Ne jamais simuler un succès.
 - Actions sortantes (déploiement prod, push, Pages) : confirmation humaine avant.
