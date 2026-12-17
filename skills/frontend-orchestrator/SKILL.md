@@ -1,7 +1,7 @@
 ---
 name: frontend-orchestrator
-description: "Routeur des skills UI/frontend et anti-AI-slop. À utiliser dès qu'une tâche touche à une interface : créer une landing page, un dashboard, un composant ou une app ; rattraper (rescue) un écran trop générique ou « vibecodé » ; audit UI/UX et accessibilité (a11y/WCAG) ; motion et animations ; copy FR/EN à humaniser ; nettoyage de code généré ; déploiement Vercel (ship). Use for: unslop, anti-AI slop, landing, dashboard, rescue, motion, copy, audit, ship, Next.js, shadcn, Tailwind. Choisit les skills, l'ordre et les replis, puis les appelle via l'outil Skill."
-argument-hint: "[tâche UI] [--mode build|rescue|audit|fix|motion|copy|code|ship|full] [url|chemin]"
+description: "Routeur des skills UI/frontend et anti-AI-slop. À utiliser dès qu'une tâche touche à une interface : créer une landing page, un dashboard, un composant ou une app ; rattraper (rescue) un écran trop générique ou « vibecodé » ; audit UI/UX et accessibilité (a11y/WCAG) ; motion et animations ; copy FR/EN à humaniser ; nettoyage de code généré ; déploiement Vercel (ship). Use for: unslop, anti-AI slop, landing, dashboard, rescue, motion, copy, audit, ship, Next.js, shadcn, Tailwind. Choisit les skills, l'ordre et les replis, puis les appelle via l'outil Skill. Mode auto : « en automatique », « sans me demander », choisir l'option recommandée (arrêts obligatoires pour push, déploiement, installs tierces)."
+argument-hint: "[tâche UI] [--mode build|rescue|audit|fix|motion|copy|code|ship|full|auto] [url|chemin]"
 ---
 
 # Frontend Orchestrator
@@ -33,6 +33,7 @@ Routeur pur. Ce fichier ne contient **aucune règle de design, de typographie ou
 | `code` | code généré trop vite | `desloppify` (scan → fix → score) |
 | `ship` | mise en ligne | pré-vol → `vercel:verification` → **confirmation** → `vercel:deploy` |
 | `full` | de zéro à la prod | `build` → `fix` (+ `copy`/`motion` si utile) → `ship` |
+| `auto` | l'utilisateur dit « en automatique », « sans me demander » | lire `references/auto-policy.md`, choisir l'option recommandée aux questions de design, **s'arrêter aux actions listées**, journaliser |
 
 ### `build` : deux sous-profils auto-détectés
 
@@ -77,3 +78,4 @@ Avant : écriture de `PRODUCT.md` / `DESIGN.md` ; edits lourds d'`unslop` après
 - `references/skill-matrix.md` : inventaire réel, invocations exactes, statuts, commandes d'installation.
 - `references/conflict-rules.md` : buckets d'exclusion mutuelle, ordre fixe.
 - `references/anti-slop-checklist.md` : grille de repli quand une skill dédiée manque.
+- `references/auto-policy.md` : mode `auto` (décisions prises seul, arrêts obligatoires, bornes, journal).
