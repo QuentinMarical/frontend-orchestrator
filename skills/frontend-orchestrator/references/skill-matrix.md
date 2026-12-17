@@ -41,9 +41,9 @@ Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune lig
 | Skill | Invocation | Statut |
 |---|---|---|
 | emil (`find-animation-opportunities`, `animate`, `choreograph`, `improve-animations`, `remove-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `break-ui`, `emil-design-eng`, `gestures`) | nom nu (pas de préfixe `emil:`) | actif (installé le 2026-12-17) ; `review-animations` non installée |
-| humanizer-fr | `humanizer-fr` | absent (non vérifié) |
-| humanizer | `humanizer` (blader/humanizer) | absent (non vérifié) |
-| desloppify | `desloppify` (pip) | absent |
+| humanizer-fr | `humanizer-fr` | actif (copie du SKILL.md, ferr079/humanizer-fr v2.1.0, MIT, outils limités à Read/Write/Edit/Grep/Glob) |
+| humanizer | `humanizer` (blader/humanizer) | actif (copie du SKILL.md, blader/humanizer v5.0.0, MIT, sans outil shell) |
+| desloppify | `desloppify` (pip) | actif (pip, desloppify 1.0 depuis un clone audité, sans dépendance ; licence OSNL-0.2 : usage interne libre, redistribution commerciale soumise à licence) |
 
 ## Stack et ship (plugin Vercel)
 
