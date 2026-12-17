@@ -7,7 +7,7 @@
 <meta name="description" content="frontend-orchestrator choisit, ordonne et appelle vos skills UI, accessibilité et Vercel. Un seul point d’entrée, zéro doublon de contenu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#12171E;        /* fond principal : bleu forge */
@@ -18,7 +18,7 @@
   --verdi:#6FC6B3;      /* vert-de-gris : accent */
   --verdi-ink:#0C2A25;  /* texte sur accent */
   --serif:"Newsreader",Georgia,serif;
-  --sans:"Instrument Sans",system-ui,sans-serif;
+  --sans:"Figtree",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--s5:4rem;--s6:7rem;
 }
@@ -71,6 +71,7 @@ section{padding:var(--s5) 0;border-top:1px solid var(--line)}
 h2.sec{font:400 clamp(1.9rem,3.6vw,2.7rem)/1.12 var(--serif);letter-spacing:-.02em;margin:0 0 var(--s3);max-width:28ch;hyphens:none;text-wrap:balance}
 .cols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s5)}
 .prose{max-width:34rem}
+p,dd,small,.when,.lede{text-wrap:pretty}
 .prose p{margin:0 0 var(--s2)}
 .prose p:last-child{margin-bottom:0}
 dl.rules{margin:0}
@@ -81,7 +82,7 @@ dl.rules dd{margin:0;color:var(--mute);max-width:36rem}
 /* INSTALL */
 .term{background:#0B0F14;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .term header{display:flex;justify-content:space-between;align-items:center;padding:.4rem .4rem .4rem var(--s2);border-bottom:1px solid var(--line);color:var(--mute);font-size:.9rem}
-.term pre{margin:0;padding:var(--s2);overflow-x:auto;font:400 .95rem/1.7 var(--mono);color:var(--paper)}
+.term pre{margin:0;padding:var(--s2);white-space:pre-wrap;overflow-wrap:anywhere;font:400 .95rem/1.7 var(--mono);color:var(--paper)}
 .term .c{color:var(--mute)}
 .copy{min-height:44px;padding:0 1rem;background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:4px;font:500 .9rem var(--sans);cursor:pointer}
 .copy:hover{border-color:var(--verdi);color:var(--verdi)}
@@ -139,10 +140,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
 
     <section id="principe">
       <div class="cols">
-        <h2 class="sec">Vingt skills, un seul réflexe à retenir</h2>
+        <h2 class="sec">Plus de vingt skills, un seul réflexe à retenir</h2>
         <div class="prose">
           <p>Quand plusieurs skills couvrent le même terrain, l’agent hésite ou les charge tous, et vous payez le contexte. L’orchestrateur tranche avant&nbsp;: un skill de direction créative, un ou deux spécialistes, une étape de contrôle.</p>
-          <p>Il connaît les quatre modes d’un projet d’interface&nbsp;: créer, auditer, corriger, livrer. Chacun correspond à une chaîne fixe que vous pouvez lire dans le fichier.</p>
+          <p>Il connaît dix modes. Les quatre principaux sont à essayer ci-contre&nbsp;: créer, auditer, corriger, livrer. Les autres rattrapent un écran trop générique (<code>rescue</code>), animent, rédigent, nettoient le code, enchaînent le tout ou tournent en automatique, toujours avec un arrêt avant d’agir à l’extérieur.</p>
         </div>
       </div>
     </section>
@@ -160,13 +161,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
     <section id="installer">
       <div class="cols">
         <div class="prose">
-          <h2 class="sec">Installer en une commande</h2>
-          <p>Le skill est un simple dossier. Copiez-le dans votre répertoire de skills, relancez l’agent, et la demande «&nbsp;fais-moi une landing page&nbsp;» déclenche la chaîne.</p>
+          <h2 class="sec">Installer en quelques commandes</h2>
+          <p>Le skill est un simple dossier. La commande <code>npx skills add</code> sans <code>--list</code> l’installe pour l’agent choisi&nbsp;; relancez l’agent, et la demande «&nbsp;fais-moi une landing page&nbsp;» déclenche la chaîne.</p>
         </div>
         <div class="term">
           <header><span>Terminal</span><button class="copy" id="copy" type="button">Copier</button></header>
-<pre id="cmd"><span class="c"># 1. l’orchestrateur</span>
-npx skills add QuentinMarical/frontend-orchestrator
+<pre id="cmd"><span class="c"># 1. voir ce que contient le dépôt (n’installe rien)</span>
+npx skills add QuentinMarical/frontend-orchestrator --list
 
 <span class="c"># 2. les skills qu’il appelle (Claude Code)</span>
 git clone https://github.com/QuentinMarical/frontend-orchestrator.git
@@ -200,7 +201,7 @@ const MODES={
   build:{when:"Créer une page, un composant ou une application.",steps:[
     ["frontend-design","direction créative, un seul parti pris"],
     ["ui-ux-pro-max","palette, typographie, règles d’interface"],
-    ["vercel:nextjs","stack et conventions du framework"],
+    ["ui-styling","composants shadcn/ui et Tailwind"],
     ["ui-typography","guillemets, tirets, longueur de ligne"],
     ["accessibility-scan","contrôle des violations WCAG 2.2"]]},
   audit:{when:"Évaluer une interface qui existe déjà.",steps:[
