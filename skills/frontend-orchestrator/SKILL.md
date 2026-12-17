@@ -38,7 +38,7 @@ Routeur pur. Ce fichier ne contient **aucune règle de design, de typographie ou
 
 - **Ancrage (données uniquement, jamais le layout)** : `PRODUCT.md` / `DESIGN.md` via `/impeccable init` (ou `document` si un design system existe) et/ou `ui-ux-pro-max` en référence données/a11y ; MCP utiles : Context7 (docs à jour), Figma/Penpot/Paper/Brilliant (tokens, maquettes), 21st (composants).
 - **`build:app`** : 1 direction (`bencium-controlled-ux-designer` si l'utilisateur veut décider, `bencium-impact-designer`, `impeccable shape` puis build, ou `frontend-design` en autonome ; **ne pas router vers `craft`, déprécié**) → stack (`ui-styling` (shadcn/Tailwind) et `vercel:react-best-practices` (Next.js/React) si actifs) → 0-2 spécialistes (typo : `ui-typography` ou `typography` **ou** `/impeccable typeset` ; `emil` si motion) → contrôle (AccessLint, `design-qe`, `/impeccable audit`, ou Playwright / `chrome-devtools-mcp`).
-- **`build:landing`** : **ne pas** laisser `ui-ux-pro-max` imposer le layout. 1 direction (`taste-skill`, `bencium-innovative-ux-designer`, `bencium-impact-designer`, `impeccable shape` puis build, ou `frontend-design`) → stack → 0-2 spécialistes (`emil` motion ; `humanizer-fr` ou `humanizer` selon la langue) → contrôle (`design-qe` ou `/impeccable audit` + navigateur aux largeurs 1440, 768, 390).
+- **`build:landing`** : **ne pas** laisser `ui-ux-pro-max` imposer le layout. 1 direction (`design-taste-frontend` (taste-skill), `bencium-innovative-ux-designer`, `bencium-impact-designer`, `impeccable shape` puis build, ou `frontend-design`) → stack → 0-2 spécialistes (`emil` motion ; `humanizer-fr` ou `humanizer` selon la langue) → contrôle (`design-qe` ou `/impeccable audit` + navigateur aux largeurs 1440, 768, 390).
 
 ### `rescue`
 
@@ -54,7 +54,7 @@ Repli si AccessLint absent : `design:accessibility-review` + `/impeccable harden
 
 ### `motion`
 
-Uniquement les skills `emil` pertinentes (`find-opportunities`, `animate`, `choreograph`, `review-animations`, `remove-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `break-ui`), en vérifiant `reduced-motion`.
+Uniquement les skills `emil` pertinentes (`find-animation-opportunities`, `animate`, `choreograph`, `review-animations` (absente de l'installation : repli `improve-animations`), `remove-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `break-ui`), en vérifiant `reduced-motion`.
 
 ### `copy`
 

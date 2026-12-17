@@ -12,8 +12,8 @@ Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune lig
 | bencium-controlled-ux-designer | `bencium-controlled-ux-designer` | pose les questions, a11y forte | actif | id `bencium` |
 | bencium-impact-designer | `bencium-impact-designer` | esthétique marquée | actif | id `bencium` |
 | bencium-innovative-ux-designer | `bencium-innovative-ux-designer` | langage visuel original (coûteux) | actif | id `bencium` |
-| impeccable | `/impeccable <cmd>` (`shape`, `init`, `document`, `critique`, `audit`, `typeset`, `colorize`, `layout`, `distill`, `quieter`, `bolder`, `polish`, `harden`, `clarify`, `adapt`) ; `craft` déprécié | direction, critique, passes | absent (non vérifié) | id `impeccable` |
-| taste-skill | `taste-skill` | direction landing | absent (non vérifié) | id `taste-skill` |
+| impeccable | `/impeccable <cmd>` (`shape`, `init`, `document`, `critique`, `audit`, `typeset`, `colorize`, `layout`, `distill`, `quieter`, `bolder`, `polish`, `harden`, `clarify`, `adapt`) ; `craft` déprécié | direction, critique, passes | actif (installé le 2026-12-17, v4.13.16, hooks + 5 agents ajoutés) | id `impeccable` |
+| taste-skill | `design-taste-frontend` | direction landing | actif (installé le 2026-12-17) | id `taste-skill` |
 | unslop | `/unslop:unslop` ou `/unslop` | diagnostic + passes `rescue` | absent (non vérifié) | id `unslop` |
 
 ## Données, audit, typographie
@@ -40,7 +40,7 @@ Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune lig
 
 | Skill | Invocation | Statut |
 |---|---|---|
-| emil (`find-opportunities`, `animate`, `choreograph`, `review-animations`, `remove-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `break-ui`) | `/emil:<cmd>` ou `/<cmd>` | absent (non vérifié) |
+| emil (`find-animation-opportunities`, `animate`, `choreograph`, `improve-animations`, `remove-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `break-ui`, `emil-design-eng`, `gestures`) | nom nu (pas de préfixe `emil:`) | actif (installé le 2026-12-17) ; `review-animations` non installée |
 | humanizer-fr | `humanizer-fr` | absent (non vérifié) |
 | humanizer | `humanizer` (blader/humanizer) | absent (non vérifié) |
 | desloppify | `desloppify` (pip) | absent |

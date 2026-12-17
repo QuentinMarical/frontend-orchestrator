@@ -6,7 +6,7 @@ Un seul skill par bucket et par tâche. Ordre fixe : **ancrage → direction →
 
 | Bucket | Un seul parmi |
 |---|---|
-| Direction créative | `frontend-design` · `bencium-controlled-ux-designer` · `bencium-impact-designer` · `bencium-innovative-ux-designer` · `impeccable` (`shape`/build) · `taste-skill` · `unslop` (mode `rescue` uniquement) |
+| Direction créative | `frontend-design` · `bencium-controlled-ux-designer` · `bencium-impact-designer` · `bencium-innovative-ux-designer` · `impeccable` (`shape`/build) · `taste-skill` (`design-taste-frontend`) · `unslop` (mode `rescue` uniquement) |
 | Typographie | `ui-typography` / `typography` · `/impeccable typeset` · passe typo d'`unslop` |
 | Audit visuel (lecture seule) | `design-audit` · `/impeccable critique` (+ `audit` technique) · diagnostic initial `unslop` |
 | Contrôle navigateur / a11y (complémentaires, **2 maximum**) | AccessLint MCP + Chrome · `design-qe` · Playwright MCP / `chrome-devtools-mcp` · repli `design:accessibility-review` |
