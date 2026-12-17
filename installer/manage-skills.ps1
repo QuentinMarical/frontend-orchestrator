@@ -136,6 +136,8 @@ function Invoke-Raw([string]$Path, [string[]]$ArgList, [string]$WorkDir, [int]$T
     $psi.RedirectStandardError = $true
     $psi.RedirectStandardInput = $true
     $psi.CreateNoWindow = $true
+    $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+    $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
     if ($WorkDir -and (Test-Path -LiteralPath $WorkDir)) { $psi.WorkingDirectory = $WorkDir }
     $p = New-Object System.Diagnostics.Process
     $p.StartInfo = $psi
@@ -454,6 +456,7 @@ function Install-ByMethod($Spec, $Dep) {
             if ($names.Count -eq 0) { $names = @($null) }
             $okN = 0
             foreach ($n in $names) {
+                if ($n -and (Test-SkillPresent $n)) { Write-Log "Skill '$n' déjà présente : conservée."; $okN++; continue }
                 $a = @('-y', 'skills', 'add', $Dep.repo)
                 if ($n) { $a += @('--skill', $n) }
                 if ($Scope -eq 'user') { $a += '-g' }
@@ -498,7 +501,7 @@ function Install-Dep($Dep) {
     foreach ($sp in @($Dep.shadowCheckPaths)) {
         if ($sp -and (Test-Path -LiteralPath (Expand-Path $sp))) { Write-Log "Attention $id : une copie locale existe déjà ($sp) ; elle masquera le plugin." 'WARN' }
     }
-    if ($Dep.installMethod -in 'npx-skills', 'npm-cli') {
+    if ($Dep.installMethod -eq 'npm-cli') {
         $existing = @(@($Dep.detectSkills) | Where-Object { $_ -and (Test-SkillPresent $_) })
         if ($existing.Count -gt 0 -and -not (Confirm-Action "$id : des skills existent déjà ($($existing -join ', ')). Les écraser ?")) {
             Add-Summary $id 'install' 'ignoré (copie existante conservée)'; return

@@ -8,7 +8,7 @@ Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune lig
 
 | Skill | Invocation | Rôle | Statut | Installation |
 |---|---|---|---|---|
-| frontend-design | `frontend-design:frontend-design` | direction autonome | plugin absent | id `frontend-design` |
+| frontend-design | `frontend-design` (copie via skills CLI) | direction autonome | actif (installé le 2026-12-17) | id `frontend-design` |
 | bencium-controlled-ux-designer | `bencium-controlled-ux-designer` | pose les questions, a11y forte | actif | id `bencium` |
 | bencium-impact-designer | `bencium-impact-designer` | esthétique marquée | actif | id `bencium` |
 | bencium-innovative-ux-designer | `bencium-innovative-ux-designer` | langage visuel original (coûteux) | actif | id `bencium` |
@@ -22,9 +22,9 @@ Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune lig
 |---|---|---|---|
 | ui-ux-pro-max | `ui-ux-pro-max` | données palette/typo/a11y, jamais autorité de layout | actif |
 | design-audit | `design-audit` | audit visuel phasé | actif |
-| design-qe | `design-qe` | QE tokens / `DESIGN.md` + axe-core | absent (id `bencium`) |
+| design-qe | `design-qe` | QE tokens / `DESIGN.md` + axe-core | actif (installé le 2026-12-17) |
 | ui-typography | `ui-typography` | règles typo | actif |
-| typography (bencium) | `typography` | règles typo | absent (id `bencium`) |
+| typography (bencium) | `ui-typography` (le nom `typography` n existe pas) | règles typo | actif |
 | design-system | `design-system` | tokens, specs | actif |
 | ui-styling | `ui-styling` | shadcn/ui + Tailwind | actif |
 | vanity-engineering-review | `vanity-engineering-review` | repli `code` | actif |

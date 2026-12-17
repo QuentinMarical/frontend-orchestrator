@@ -36,10 +36,10 @@
     {
       "id": "bencium", "name": "bencium-marketplace (7 skills)", "group": "core-orchestrator", "required": true,
       "installMethod": "npx-skills", "repo": "bencium/bencium-marketplace",
-      "skillNames": ["bencium-controlled-ux-designer", "bencium-impact-designer", "bencium-innovative-ux-designer", "design-audit", "design-qe", "typography", "vanity-engineering-review"],
+      "skillNames": ["bencium-controlled-ux-designer", "bencium-impact-designer", "bencium-innovative-ux-designer", "design-audit", "design-qe", "ui-typography", "vanity-engineering-review"],
       "scope": "user", "prereqs": ["node>=18.19"], "shadowCheckPaths": [],
-      "detectSkills": ["bencium-controlled-ux-designer", "bencium-impact-designer", "bencium-innovative-ux-designer", "design-audit", "design-qe", "typography", "vanity-engineering-review"],
-      "verified": true, "verificationNote": "npx skills add bencium/bencium-marketplace --skill <nom> --agent claude-code confirmé par recherche. design-qe et typography : noms fournis par l'utilisateur, non confirmés (le script signale les échecs individuels).",
+      "detectSkills": ["bencium-controlled-ux-designer", "bencium-impact-designer", "bencium-innovative-ux-designer", "design-audit", "design-qe", "ui-typography", "vanity-engineering-review"],
+      "verified": true, "verificationNote": "npx skills add bencium/bencium-marketplace --skill <nom> --agent claude-code confirmé par recherche. Installation réelle du 2026-12-17 : design-qe OK ; la skill « typography » n'existe pas dans ce dépôt, son nom est ui-typography.",
       "defaultSelected": true,
       "notes": "Dépôt aussi cité sous bencium/bencium-claude-code-design-skill : vérifier le README en cas d'échec."
     },
@@ -59,10 +59,9 @@
       "installMethod": "plugin", "marketplace": "claude-plugins-official", "repo": "anthropics/claude-plugins-official",
       "pluginName": "vercel", "skillName": "vercel", "scope": "user",
       "prereqs": ["claude>=2.1.0", "node>=18.19"], "shadowCheckPaths": [],
-      "verified": true, "verificationNote": "Changelog Vercel : npx plugins add vercel/vercel-plugin ou /plugin install vercel (marketplace officiel).",
+      "verified": true, "verificationNote": "Changelog Vercel : npx plugins add vercel/vercel-plugin ou /plugin install vercel (marketplace officiel). Essai réel du 2026-12-17 : npx plugins add cible GitHub Copilot CLI et VS Code, pas Claude ; repli retiré.",
       "defaultSelected": true,
-      "fallback": { "commands": [ { "exe": "npx", "args": ["-y", "plugins", "add", "vercel/vercel-plugin"] } ] },
-      "notes": "Les outils MCP Vercel demandent une autorisation OAuth (/mcp)."
+      "notes": "Sans CLI claude, installer depuis l'interface de Claude Desktop (plugin vercel). Les outils MCP Vercel demandent une autorisation OAuth (/mcp)."
     },
     {
       "id": "vercel-shadcn", "name": "shadcn (via vercel-plugin)", "group": "core-orchestrator", "required": false,
