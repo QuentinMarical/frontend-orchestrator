@@ -46,6 +46,7 @@ Après un `rescue` ou un `build`, relire le résultat : corriger un défaut en a
 - [ ] Papier chaud + serif d'affichage + accent terre cuite ou vermillon appliqués à toute surface, quel que soit son rôle.
 - [ ] Police remplaçante par réflexe : Space Grotesk, Geist, Manrope, Plus Jakarta Sans à la place d'Inter ; Instrument Serif ou Fraunces en titre.
 - [ ] Page à une seule note : tout au même registre, sans un point de rupture voulu.
+- [ ] Scanner de code (`kill-ai-slop`) : à lancer sur les sources du projet, pas sur du CSS de framework compilé ; chaque piste se confirme en lisant le code, et un faux positif noté (symbole © lu comme emoji, soulignement de lien au survol) ne se corrige pas.
 - [ ] Test : peut-on écrire **en une phrase pourquoi** ce choix sert CE sujet (public, usage, matière) ? Sinon, le remplacer ou le déclarer réflexe avec sa raison. Une alerte du détecteur sur la palette ou la police se traite ici, avec une raison écrite, pas en boucle.
 
 ## Seuils de rendu (mesurer à 1440 x 900, 1920 x 1080 et 390)
