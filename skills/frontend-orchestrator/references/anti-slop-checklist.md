@@ -9,6 +9,8 @@
 - [ ] Structure signifiante : numérotation seulement pour une vraie séquence ; pas d'étiquette en capitales au-dessus de chaque titre.
 - [ ] Contrastes 4,5:1 (texte) et 3:1 (grands textes, contrôles) ; focus visible ; cibles ≥ 24 px (44 px au tactile) ; pas d'information par la couleur seule.
 - [ ] Contrôle aux largeurs 1440, 768, 390 : pas de défilement horizontal.
+- [ ] Texte blanc sur dégradé ou sur couleur de marque (boutons, bandeaux) : mesurer le contraste au point le plus clair du fond, pas à la teinte moyenne ; foncer le fond plutôt que changer de teinte. Un dégradé de marque repris tel quel est le défaut le plus fréquent d'une page générée par LLM par ailleurs bien briefée (cas observé : 2,5:1 sur un CTA principal).
+- [ ] Avant de conclure « générique », distinguer le défaut mécanique (contraste, cible, ordre des étapes, typographie FR) de l'identité (palette, police, logo) : corriger le premier, ne remplacer la seconde que sur demande (*refine* avant *redesign*).
 
 ## Motion
 - [ ] Une seule séquence orchestrée au chargement ; pas d'entrée fade-up sur chaque section.
