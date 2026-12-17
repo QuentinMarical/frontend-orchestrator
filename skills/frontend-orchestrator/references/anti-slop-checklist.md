@@ -38,3 +38,7 @@
 - [ ] L'état final d'une interaction (hissé, ouvert, validé) a sa propre capture : copie de test avec animations coupées, jamais prise pendant l'animation.
 - [ ] La capture sans tête échoue depuis un shell administrateur : la lancer par une tâche planifiée non élevée, puis la supprimer.
 - [ ] Une alerte statique sur `clamp()` (ex. `cramped-padding`) est à comparer au rendu réel : si la page rendue est à 0 alerte, ignorer avec raison écrite, jamais en bloc.
+- [ ] Le détecteur ne voit pas un débordement horizontal mobile : comparer la largeur d'une capture pleine page à celle de l'écran, et mesurer `scrollWidth - innerWidth` en navigateur.
+- [ ] Une étiquette ou une note qui peut devenir longue ne porte jamais `white-space:nowrap` : elle déborde à 390 px. Une note enveloppée dans une boîte a besoin de son propre remplissage vertical (sinon `cramped-padding`).
+- [ ] Un message d'état (« ajouté », erreur, résultat) réserve sa place ou se superpose : inséré dans une ligne, il change sa hauteur ; placé entre deux groupes, il crée un vide visible.
+- [ ] Un `aria-label` sur un lien remplace son contenu : il masque un compteur (panier). Garder le texte visible et ajouter un texte pour lecteurs d'écran.
