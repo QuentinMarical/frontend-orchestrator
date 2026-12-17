@@ -43,7 +43,7 @@ Routeur pur. Ce fichier ne contient **aucune règle de design, de typographie ou
 
 ### `rescue`
 
-Diagnostic via `unslop` **ou** `/impeccable critique`. **Arrêt humain obligatoire** : présenter le diagnostic, poser *refine* (garder l'identité) contre *redesign* (remplacer le look), attendre la validation. Puis passes séquencées (`unslop` par passes, ou `/impeccable` : `typeset`, `colorize`, `layout`, `distill`, `quieter`/`bolder`, `polish`, `harden`). Contrôle final : `design-qe`, a11y ou navigateur, puis relecture de second ordre (grille, section Second ordre) : le remplaçant choisi doit être justifié par le sujet. Commencer par l'inventaire de matière et consulter l'historique de directions (`conflict-rules.md`).
+Diagnostic via `unslop` **ou** `/impeccable critique`. **Arrêt humain obligatoire** : présenter le diagnostic, poser *refine* (garder l'identité) contre *redesign* (remplacer le look), attendre la validation. Puis passes séquencées (`unslop` par passes, ou `/impeccable` : `typeset`, `colorize`, `layout`, `distill`, `quieter`/`bolder`, `polish`, `harden`). Contrôle final : `design-qe`, a11y ou navigateur, puis relecture de second ordre (grille, section Second ordre) : le remplaçant choisi doit être justifié par le sujet. Si `kill-ai-slop` est actif (matrice), lancer son scanner en lecture seule sur les sources pour étayer cette relecture ; ses résultats sont des pistes à confirmer, pas un verdict. Commencer par l'inventaire de matière et consulter l'historique de directions (`conflict-rules.md`).
 
 ### `audit` : lecture seule
 
