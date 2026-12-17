@@ -47,7 +47,7 @@ Lancer `installer/manage-skills.ps1 -Action Status` pour rafraîchir. Aucune lig
 
 ## Stack et ship (plugin Vercel)
 
-`vercel:nextjs`, `vercel:shadcn`, `vercel:verification`, `vercel:deploy`, `vercel:vercel-cli` : **plugin absent** (aucune entrée dans `~/.claude/plugins`). Les skills `vercel:*` de la session courante peuvent exister sous un autre préfixe : vérifier la liste de la session avant de sauter.
+Plugin Vercel installé depuis Claude Desktop le 2026-12-17 (43 skills, 3 agents, serveur MCP autorisé en OAuth) : **actif** pour `vercel:verification`, `vercel:deploy`, `vercel:vercel-cli`, `vercel:react-best-practices`, `vercel:deployments-cicd`, etc. `vercel:nextjs` et `vercel:shadcn` n'existent **pas** dans ce plugin : pour la stack, utiliser `ui-styling` (shadcn/ui + Tailwind) et `vercel:react-best-practices` (Next.js/React). Agents : `vercel:deployment-expert`, `vercel:performance-optimizer`, `vercel:ai-architect`.
 
 ## MCP
 
