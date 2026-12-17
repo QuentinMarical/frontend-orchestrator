@@ -17,7 +17,7 @@ Routeur pur. Ce fichier ne contient **aucune règle de design, de typographie ou
 3. Appliquer `references/conflict-rules.md` (un seul skill par bucket, ordre fixe).
 4. Exécuter la chaîne du mode, un skill à la fois.
 5. Skill ou MCP absent : le sauter, le dire en une ligne, prendre le repli prévu (sinon `references/anti-slop-checklist.md`), continuer. Ne jamais simuler un succès.
-6. Résumé final, **5 lignes maximum** : skills utilisés et sautés, livrables, points restants, commande d'installation si une skill requise manquait.
+6. Résumé final, **5 lignes maximum** : skills utilisés et sautés, livrables, points restants, commande d'installation si une skill requise manquait. Statut explicite : `OK`, `INCOMPLET` (une preuve manque, dire laquelle) ou `ARRÊT`.
 
 ## Modes
 
@@ -37,13 +37,13 @@ Routeur pur. Ce fichier ne contient **aucune règle de design, de typographie ou
 
 ### `build` : deux sous-profils auto-détectés
 
-- **Ancrage (données uniquement, jamais le layout)** : `PRODUCT.md` / `DESIGN.md` via `/impeccable init` (ou `document` si un design system existe) et/ou `ui-ux-pro-max` en référence données/a11y ; MCP utiles : Context7 (docs à jour), Figma/Penpot/Paper/Brilliant (tokens, maquettes), 21st (composants).
+- **Ancrage (données uniquement, jamais le layout)** : inventaire de la matière réelle disponible (grille, section Matière) avant toute mise en page ; `PRODUCT.md` / `DESIGN.md` via `/impeccable init` (ou `document` si un design system existe) et/ou `ui-ux-pro-max` en référence données/a11y ; MCP utiles : Context7 (docs à jour), Figma/Penpot/Paper/Brilliant (tokens, maquettes), 21st (composants).
 - **`build:app`** : 1 direction (`bencium-controlled-ux-designer` si l'utilisateur veut décider, `bencium-impact-designer`, `impeccable shape` puis build, ou `frontend-design` en autonome ; **ne pas router vers `craft`, déprécié**) → stack (`ui-styling` (shadcn/Tailwind) et `vercel:react-best-practices` (Next.js/React) si actifs) → 0-2 spécialistes (typo : `ui-typography` ou `typography` **ou** `/impeccable typeset` ; `emil` si motion) → contrôle (AccessLint, `design-qe`, `/impeccable audit`, ou Playwright / `chrome-devtools-mcp`).
 - **`build:landing`** : **ne pas** laisser `ui-ux-pro-max` imposer le layout. 1 direction (`design-taste-frontend` (taste-skill), `bencium-innovative-ux-designer`, `bencium-impact-designer`, `impeccable shape` puis build, ou `frontend-design`) → stack → 0-2 spécialistes (`emil` motion ; `humanizer-fr` ou `humanizer` selon la langue) → contrôle (`design-qe` ou `/impeccable audit` + navigateur aux largeurs 1440, 768, 390).
 
 ### `rescue`
 
-Diagnostic via `unslop` **ou** `/impeccable critique`. **Arrêt humain obligatoire** : présenter le diagnostic, poser *refine* (garder l'identité) contre *redesign* (remplacer le look), attendre la validation. Puis passes séquencées (`unslop` par passes, ou `/impeccable` : `typeset`, `colorize`, `layout`, `distill`, `quieter`/`bolder`, `polish`, `harden`). Contrôle final : `design-qe`, a11y ou navigateur.
+Diagnostic via `unslop` **ou** `/impeccable critique`. **Arrêt humain obligatoire** : présenter le diagnostic, poser *refine* (garder l'identité) contre *redesign* (remplacer le look), attendre la validation. Puis passes séquencées (`unslop` par passes, ou `/impeccable` : `typeset`, `colorize`, `layout`, `distill`, `quieter`/`bolder`, `polish`, `harden`). Contrôle final : `design-qe`, a11y ou navigateur, puis relecture de second ordre (grille, section Second ordre) : le remplaçant choisi doit être justifié par le sujet. Commencer par l'inventaire de matière et consulter l'historique de directions (`conflict-rules.md`).
 
 ### `audit` : lecture seule
 
@@ -71,11 +71,11 @@ Avant : écriture de `PRODUCT.md` / `DESIGN.md` ; edits lourds d'`unslop` après
 
 ## État léger
 
-`.unslop/state.json` seulement pour les pipelines multi-étapes (`full`, `rescue`), jamais pour un appel simple. Rappeler de l'ajouter au `.gitignore`.
+`.unslop/state.json` seulement pour les pipelines multi-étapes (`full`, `rescue`), jamais pour un appel simple. Rappeler de l'ajouter au `.gitignore`. Il garde aussi l'historique de directions (voir `conflict-rules.md`).
 
 ## Références (à la demande)
 
 - `references/skill-matrix.md` : inventaire réel, invocations exactes, statuts, commandes d'installation.
 - `references/conflict-rules.md` : buckets d'exclusion mutuelle, ordre fixe.
-- `references/anti-slop-checklist.md` : grille de repli quand une skill dédiée manque.
+- `references/anti-slop-checklist.md` : grille de repli quand une skill dédiée manque ; étages de gravité, second ordre, seuils de rendu, matière.
 - `references/auto-policy.md` : mode `auto` (décisions prises seul, arrêts obligatoires, bornes, journal).

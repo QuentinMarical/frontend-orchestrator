@@ -2,6 +2,14 @@
 
 À utiliser **uniquement** si la skill dédiée est absente. Vérifier chaque point, corriger, signaler ce qui reste.
 
+
+## Étages de gravité
+Chaque case de cette grille relève d'un étage. Le dire dans le rapport.
+- **Plancher** : jamais waivable. Contraste, focus visible, débordement horizontal, `prefers-reduced-motion`, aucun fait ou chiffre inventé, interdits CSS ci-dessous, formulaire qui affiche « envoyé » sans requête, fausse barre de navigateur dessinée.
+- **Réflexe** : un défaut où tombent les modèles ; waivable **avec une raison écrite** (identité de marque, demande explicite), consignée dans le journal. Tous les « défauts récents », le second ordre et les seuils de rendu.
+- **Finition** : détail d'artisan, n'arrête jamais la livraison (image de partage, ligatures, césures).
+- **Statut final** : `OK` seulement si chaque case du plancher est vérifiée en rendu réel ; `INCOMPLET` dès qu'une preuve manque (dire laquelle) ; `ARRÊT` si un point d'arrêt humain est atteint. Un « sans objet » se prouve.
+
 ## UI
 - [ ] Une direction explicite (palette de 4-6 valeurs nommées, 1-2 familles typo, un seul moment mémorable) choisie pour ce sujet, pas par défaut.
 - [ ] Pas de kit générique : cartes identiques arrondies à la même valeur, même ombre partout, dégradés décoratifs, grille de 3 icônes + titre.
@@ -29,6 +37,41 @@ Le violet est devenu rare (≈ 3 % des pages générées dans une étude publiqu
 - [ ] États manquants : vide, chargement, erreur. C'est la première cause d'une interface qui « fait inachevé », avant les couleurs.
 - [ ] Rien de mort : pas de lien `#`, de CTA sans action, de lorem, de titre de modèle, de crochets de gabarit, de reste de chatbot ou de Unicode caché ; chaque contrôle a un vrai comportement.
 - [ ] Image de partage `og:image` 1200 × 630 dans la police du site, si la page est publique.
+
+## Second ordre : le remplaçant du slop
+Après un `rescue` ou un `build`, relire le résultat : corriger un défaut en adoptant la tenue suivante de la saison n'est pas une direction. Ces choix sont des réflexes quand rien dans le sujet ne les appelle.
+- [ ] Monospace pour les étiquettes, légendes, dates ou en-têtes de tableau alors que le contenu n'est pas du code, un chiffre ou une mesure (le « mono comme costume »).
+- [ ] « Terminal de bon goût » : mono partout, fond presque noir, un seul accent chaud, art ASCII.
+- [ ] « Tableau de bord éditorial » : grand salut en serif, papier crème, chiffres en serif, étiquette en capitales sur chaque bloc. Un outil qu'on scanne tout le jour veut un sans lisible et des chiffres tabulaires à chasse fixe.
+- [ ] Papier chaud + serif d'affichage + accent terre cuite ou vermillon appliqués à toute surface, quel que soit son rôle.
+- [ ] Police remplaçante par réflexe : Space Grotesk, Geist, Manrope, Plus Jakarta Sans à la place d'Inter ; Instrument Serif ou Fraunces en titre.
+- [ ] Page à une seule note : tout au même registre, sans un point de rupture voulu.
+- [ ] Test : peut-on écrire **en une phrase pourquoi** ce choix sert CE sujet (public, usage, matière) ? Sinon, le remplacer ou le déclarer réflexe avec sa raison. Une alerte du détecteur sur la palette ou la police se traite ici, avec une raison écrite, pas en boucle.
+
+## Seuils de rendu (mesurer à 1440 x 900, 1920 x 1080 et 390)
+Seuils usuels d'outils tiers, à adapter au sujet ; chaque dépassement est un réflexe, à justifier ou corriger.
+- [ ] Accent coloré au-delà de ≈ 5 % de la fenêtre sans parti pris déclaré.
+- [ ] Plus d'environ 80 mots dans une fenêtre de 900 px ; au-dessus du bouton principal, titre, une phrase et l'action seulement.
+- [ ] Titre, phrase et action principale visibles à 1280 x 800 sans défiler ; héros dimensionné en unités de fenêtre dynamiques, pas `vh`.
+- [ ] Intervalle entre sections d'au moins 120 px à 1440 (64 si le fond change), jamais le même partout ; titres de section d'au moins 40 px à 1440 ; titre plus proche de ce qui le précède que de ce qu'il intitule = défaut.
+- [ ] « Bande morte » : plus de 160 px de vide entre le dernier contenu du héros et le pli ; section « mince » sans masse (ni visuel, ni série de trois blocs).
+- [ ] À 1920 : conteneur plafonné et centré, nombre de colonnes inchangé ; ligne de texte de 45 à 75 caractères ; corps d'au moins 12 px, texte fonctionnel d'au moins 11 px, interligne de prose d'au moins 1,3.
+- [ ] Plus de cinq emplacements d'image vides, ou quatre dans une même rangée (page « fil de fer ») ; photos couvrant plus d'un tiers de la page (galerie de stock) ; grand dégradé 300 x 200 ou plus sans rien dedans.
+- [ ] Un même fait (prix, date, nombre) imprimé dans quatre sections ou plus ; dernière phrase d'une section qui répète son titre ; formulaire d'e-mail en clôture sur une page dont ce n'est pas le travail.
+- [ ] Vingt-quatre marques identiques ou plus (points, barres) pour figurer une quantité ; illustration dessinée en CSS ou SVG d'un objet ou d'une scène, au-delà de la taille d'une icône ; cadre de téléphone, d'ordinateur ou de terminal dessiné.
+
+## Interdits CSS (plancher)
+- [ ] `transition: all` ; animer `width`, `height`, `top` ou `left` ; interpoler `margin` ou `padding`.
+- [ ] `overflow-x: clip` sur `html` et `body` (jamais `hidden`, jamais de largeur `100vw`) ; pistes de grille portant des images en `minmax(0, 1fr)` ; titres d'affichage avec `overflow-wrap: break-word` et `min-width: 0`.
+- [ ] Noir ou blanc purs en dehors du bloc de jetons ; neutres sans teinte sur une page qui a une teinte d'ancrage ; couleur ou police littérale en dehors des jetons.
+- [ ] Un mot en italique dans un titre en romain ; tête en capitales susceptible de passer à la ligne avec un interligne sous 1,0.
+- [ ] Deux éléments `sticky` au même `top` ; onglets en radio positionnés en absolu sans garde (la page saute à chaque clic).
+- [ ] Anneau de focus qui apparaît en fondu (il doit être instantané) ; info-bulle dont le délai au focus égale celui du survol ; toast de réussite pour un effet déjà visible.
+
+## Matière (avant toute mise en page, `build:landing` et `rescue`)
+- [ ] Demander une seule fois : matière disponible (captures, photos, URL, dossier du projet), public, usage, ton. Les champs ignorés sont des renoncements : inférer l'ambiance, jamais un fait.
+- [ ] Dresser l'inventaire du **réel** : nom, promesses, chiffres, lieux, dates, images fournis. Tout le reste est absent : un chiffre, une citation ou un logo non fournis ne sont pas écrits ; une image non fournie est un emplacement marqué, pas un dessin.
+- [ ] Nommer le **travail du visiteur** sur la page (s'abonner, réserver, essayer, embaucher, acheter) avant de composer, puis placer l'action en conséquence ; le gabarit « héros, trois atouts, appel à l'action, pied de page » est un réflexe, surtout s'il reprend la forme des trois derniers builds (voir l'historique de directions).
 
 ## Motion
 - [ ] Une seule séquence orchestrée au chargement ; pas d'entrée fade-up sur chaque section.

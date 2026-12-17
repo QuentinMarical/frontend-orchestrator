@@ -23,3 +23,6 @@ Un seul skill par bucket et par tâche. Ordre fixe : **ancrage → direction →
 - Skill absent ou MCP indisponible : sauter, signaler en une ligne, prendre le repli (ou `anti-slop-checklist.md`), continuer. Ne jamais simuler un succès.
 - Actions sortantes (déploiement prod, push, Pages) : confirmation humaine avant.
 - Boucles de qualité : 2 à 3 itérations maximum par barrière.
+
+## Historique de directions (anti-convergence)
+Pour `rescue` et `full`, `.unslop/state.json` garde un journal court, cinq entrées au plus, une par build : date, forme de page (la structure, pas le contenu), monde visuel, familles de polices, teinte d'ancrage. Ne pas reprendre la même forme que les trois dernières entrées, ni le même monde et les mêmes polices, sauf demande explicite de l'utilisateur ou `DESIGN.md` verrouillé. Si un fichier de système existe déjà dans le projet, il prime sur l'historique. Le fichier reste local et dans le `.gitignore`.

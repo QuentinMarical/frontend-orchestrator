@@ -44,6 +44,11 @@ Question sans option recommandée : s'arrêter et demander, sauf si toutes les o
 - Doute sur la réversibilité d'une action : c'est un arrêt.
 - Deux recommandations successives qui se contredisent : le signaler, ne pas enchaîner.
 
+## Statut honnête et dérogations
+- Le résumé final porte un statut : `OK` (chaque contrôle du plancher a une preuve), `INCOMPLET` (une preuve manque : dire laquelle) ou `ARRÊT` (point d'arrêt humain). Jamais `OK` sur une preuve non vérifiée ; un « sans objet » se prouve.
+- Une dérogation à un réflexe (palette, police, seuil) est prise seul seulement avec une raison écrite, consignée dans `auto-log.md` ; une dérogation au plancher est un arrêt.
+- Le journal contient aussi la direction retenue (forme, monde, polices) pour l'historique décrit dans `conflict-rules.md`.
+
 ## Journal
 
 Un fichier `auto-log.md` dans le dossier de travail (scratchpad ou dossier du projet, à ajouter au `.gitignore`). Une ligne par décision prise seul :
