@@ -51,8 +51,8 @@ h1{font:400 clamp(2.6rem,6vw,4.6rem)/1.04 var(--serif);letter-spacing:-.025em;ma
 /* LE MOMENT : la chaîne vivante */
 .rig{background:var(--steel);border:1px solid var(--line);border-radius:6px;padding:var(--s3)}
 .rig h2{font:600 .95rem var(--sans);color:var(--mute);margin:0 0 var(--s2)}
-[role=tablist]{display:flex;gap:var(--s1);flex-wrap:wrap;margin-bottom:var(--s3)}
-[role=tab]{min-height:44px;padding:0 1rem;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:4px;font:500 .95rem var(--mono);cursor:pointer}
+[role=tablist]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);margin-bottom:var(--s3)}
+[role=tab]{min-height:44px;padding:0 .5rem;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:4px;font:500 .95rem var(--mono);cursor:pointer}
 [role=tab]:hover{color:var(--paper);border-color:var(--mute)}
 [role=tab][aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .when{margin:0 0 var(--s2);color:var(--mute);font-size:.98rem;min-height:3em}
@@ -124,12 +124,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
       </div>
 
       <div class="rig">
-        <h2 id="rig-title">Choisissez une tâche, voyez la chaîne</h2>
+        <h2 id="rig-title">Choisissez un mode, voyez la chaîne</h2>
         <div role="tablist" aria-labelledby="rig-title">
           <button role="tab" id="t-build" aria-selected="true" aria-controls="panel" data-m="build">build</button>
           <button role="tab" id="t-audit" aria-selected="false" aria-controls="panel" tabindex="-1" data-m="audit">audit</button>
           <button role="tab" id="t-fix" aria-selected="false" aria-controls="panel" tabindex="-1" data-m="fix">fix</button>
           <button role="tab" id="t-ship" aria-selected="false" aria-controls="panel" tabindex="-1" data-m="ship">ship</button>
+          <button role="tab" id="t-rescue" aria-selected="false" aria-controls="panel" tabindex="-1" data-m="rescue">rescue</button>
+          <button role="tab" id="t-auto" aria-selected="false" aria-controls="panel" tabindex="-1" data-m="auto">auto</button>
         </div>
         <div id="panel" role="tabpanel" aria-labelledby="t-build" tabindex="0">
           <p class="when" id="when"></p>
@@ -143,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
         <h2 class="sec">Plus de vingt skills, un seul réflexe à retenir</h2>
         <div class="prose">
           <p>Quand plusieurs skills couvrent le même terrain, l’agent hésite ou les charge tous, et vous payez le contexte. L’orchestrateur tranche avant&nbsp;: un skill de direction créative, un ou deux spécialistes, une étape de contrôle.</p>
-          <p>Il connaît dix modes. Les quatre principaux sont à essayer ci-contre&nbsp;: créer, auditer, corriger, livrer. Les autres rattrapent un écran trop générique (<code>rescue</code>), animent, rédigent, nettoient le code, enchaînent le tout ou tournent en automatique, toujours avec un arrêt avant d’agir à l’extérieur.</p>
+          <p>Il connaît dix modes. Six sont à essayer ci-contre&nbsp;: créer, auditer, corriger, livrer, rattraper un écran trop générique (<code>rescue</code>) et tourner en automatique (<code>auto</code>). Les autres animent, rédigent, nettoient le code ou enchaînent le tout. Tout ce qui sort de votre machine demande votre accord.</p>
         </div>
       </div>
     </section>
@@ -215,7 +217,14 @@ const MODES={
   ship:{when:"Mettre en ligne, avec votre accord.",steps:[
     ["vercel:verification","le build et les routes répondent"],
     ["vercel:deploy","aperçu par défaut, production sur demande"],
-    ["vercel:status","état du déploiement"]]}
+    ["vercel:status","état du déploiement"]]},
+  rescue:{when:"Rattraper un écran trop générique. Un arrêt vous demande refine ou redesign avant toute modification.",steps:[
+    ["unslop","diagnostic des signes, puis passes ordonnées"],
+    ["design-qe","contrôle final mesuré, avec captures"]]},
+  auto:{when:"Enchaîner sans questions de design. Tout push, déploiement ou installation tierce reste soumis à votre accord.",steps:[
+    ["auto-policy","l’option recommandée aux questions de design"],
+    ["auto-log","une ligne par décision prise seul"],
+    ["arrêts","push, déploiement, installs tierces : votre accord"]]}
 };
 const tabs=[...document.querySelectorAll('[role=tab]')],panel=document.getElementById('panel'),
       chain=document.getElementById('chain'),when=document.getElementById('when');
