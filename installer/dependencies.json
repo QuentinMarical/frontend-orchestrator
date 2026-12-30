@@ -97,7 +97,7 @@
     {
       "id": "emilkowalski", "name": "emilkowalski/skills (motion)", "group": "anti-slop", "required": false,
       "installMethod": "npx-skills", "repo": "emilkowalski/skills", "skillNames": [], "scope": "user",
-      "prereqs": ["node>=18.19"], "shadowCheckPaths": [], "detectSkills": ["animate", "review-animations"],
+      "prereqs": ["node>=18.19"], "shadowCheckPaths": [], "detectSkills": ["emil-design-eng", "improve-animations"],
       "verified": true, "verificationNote": "npx -y skills add emilkowalski/skills --agent claude-code confirmé (agrégateurs). Le plugin emil@emilkowalski n'a pas été retrouvé : route par skills CLI.",
       "defaultSelected": false, "notes": "Sans skillNames, toutes les skills du dépôt sont installées."
     },

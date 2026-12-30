@@ -55,7 +55,7 @@ Repli si AccessLint absent : `design:accessibility-review` + `/impeccable harden
 
 ### `motion`
 
-Uniquement les skills `emil` pertinentes (`find-animation-opportunities`, `animate`, `choreograph`, `review-animations` (absente de l'installation : repli `improve-animations`), `remove-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `break-ui`), en vérifiant `reduced-motion`.
+Uniquement les skills `emil` pertinentes (`emil-design-eng` pour créer une animation, `choreograph`, `gestures`, `improve-animations` avec l'argument `review`, `audit`, `find`, `remove`, `interrupt` ou `performance` pour l'existant, `fix-layout-shift`, `break-ui`), en vérifiant `reduced-motion`.
 
 ### `copy`
 
